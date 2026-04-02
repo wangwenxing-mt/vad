@@ -933,11 +933,11 @@ class v1CustomDetectionConfig:
         self.max_boxes_per_sample = max_boxes_per_sample
         self.mean_ap_weight = mean_ap_weight
 
-        self.class_names = self.class_range_y.keys()
+        self.class_names = list(self.class_range_y.keys())
 
     def __eq__(self, other):
         eq = True
-        for key in self.serialize().keys():
+        for key in list(self.serialize().keys()):
             eq = eq and np.array_equal(getattr(self, key), getattr(other, key))
         return eq
 
@@ -1829,6 +1829,27 @@ class VADCustomNuScenesDataset(NuScenesDataset):
         if show:
             self.show(results, out_dir, pipeline=pipeline)
         return results_dict
+    
+    def __getstate__(self):
+        """Prevent unpicklable objects from being pickled."""
+        state = self.__dict__.copy()
+        if hasattr(self, 'eval_detection_configs') and self.eval_detection_configs is not None:
+            cfg = self.eval_detection_configs
+            state['eval_detection_configs'] = {
+                'class_range': dict(cfg.class_range),
+                'class_names': list(cfg.class_names),
+                'dist_fcn': cfg.dist_fcn,
+                'dist_ths': list(cfg.dist_ths),
+                'dist_th_tp': cfg.dist_th_tp,
+                'min_recall': cfg.min_recall,
+                'min_precision': cfg.min_precision,
+                'max_boxes_per_sample': cfg.max_boxes_per_sample,
+                'mean_ap_weight': cfg.mean_ap_weight,
+            }
+        return state
+    
+    def __setstate__(self, state):
+        self.__dict__.update(state)
 
 def output_to_nusc_box(detection):
     """Convert the output to the box class in the nuScenes.

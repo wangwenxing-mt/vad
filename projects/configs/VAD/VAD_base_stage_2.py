@@ -48,7 +48,7 @@ model = dict(
     type='VAD',
     use_grid_mask=True,
     video_test_mode=True,
-    pretrained=dict(img='torchvision://resnet50'),
+    pretrained=dict(img='https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_batch256_imagenet_20200708-cfb998bf.pth'),
     img_backbone=dict(
         type='ResNet',
         depth=50,

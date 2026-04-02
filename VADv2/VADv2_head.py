@@ -202,9 +202,9 @@ class v116ADTRHead(DETRHead):
         self.cf_backbone = cf_backbone
         self.cf_backbone_ckpt = cf_backbone_ckpt
         self.plan_anchors = np.load(plan_anchors_path)
-        self.plan_anchors = torch.from_numpy(self.plan_anchors).to(torch.float32).cuda()
+        self.plan_anchors = torch.from_numpy(self.plan_anchors).to(torch.float32).musa()
 
-        self.traj_selected_cnt = torch.zeros(self.plan_anchors.shape[0]).to(torch.float32).cuda()
+        self.traj_selected_cnt = torch.zeros(self.plan_anchors.shape[0]).to(torch.float32).musa()
 
 
         if loss_mot_cls['use_sigmoid'] == True:
